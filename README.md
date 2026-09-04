@@ -1,10 +1,38 @@
 # Blaine Hiers
 
-I build LLM systems that run in production, and the tooling that keeps them honest.
+**I build LLM systems that run in production, and the tooling that keeps them honest.**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)
+![Entra](https://img.shields.io/badge/Entra_ID-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
 
 I run AI engineering at a furniture retailer in Georgia. Over about six months I
 took it from nothing to systems people use every day, self-hosted on hardware we
 already owned, so it costs nothing per token or per seat.
+
+
+## How work actually moves
+
+Tickets go in one end, reviewed pull requests come out the other. The two things
+that make it safe to leave running are the batched plan gate and a reviewer that
+has never seen the code before.
+
+```mermaid
+flowchart LR
+    A[Ticket queue] --> B[Triage<br/>type · repo · model tier]
+    B --> C{Plan gate<br/>whole batch at once}
+    C -->|not ready| H[Needs input]
+    C -->|approved| D[Fan out<br/>capped at 5]
+    D --> E[Fresh reviewer<br/>never the agent that wrote it]
+    E --> F[Pull request<br/>opened ready for review]
+    F --> G[Merged and verified]
+```
+
+A model that just talked itself into a fix is the worst possible reviewer of that
+fix. So the one who checks the work is never the one who did it.
 
 ## What I work on
 
@@ -28,6 +56,18 @@ and a model running on our own hardware, so nothing leaves the network.
 **Locking it down.** Single sign-on for our AI tools through Entra ID, mail
 access scoped at the Graph API layer instead of by asking the model nicely, and
 secrets moved out of .env files.
+
+## Cheapest model that can do the job
+
+Every ticket gets a tier at triage, and the rule is to default down, not up.
+Spend is a design decision, not something you find out about at the end of the
+month.
+
+| Tier | Gets |
+|---|---|
+| Small | Renames, doc drift, a missing guard, one-line fixes |
+| Mid | Ordinary bugs: reproduce, trace, patch, run the tests |
+| Large | Unclear root cause, security or concurrency reasoning, or after a cheaper tier visibly failed |
 
 ## What I don't do
 
