@@ -71,9 +71,16 @@ month.
 
 ## What I don't do
 
-I work on LLM systems, not machine learning. I don't train models and I'm not a
-cloud architect. If a role needs Kubernetes and a training pipeline, I'm the
-wrong person, and I'd rather say that up front than find out later.
+I work on LLM systems, not machine learning. I'm not an ML engineer and I'm not a
+cloud architect. If a role needs Kubernetes and a production training pipeline,
+I'm the wrong person, and I'd rather say that up front than find out later.
+
+One caveat, so this reads straight: I have done a single fine-tune. A Nemotron
+Nano trained on 200 support tickets, to find out whether the domain knowledge
+could sit in the weights instead of in retrieval. At that scope it could, and it
+dropped the need for a RAG reference entirely, because the answers were already
+in the training set. That was an experiment and never went to production. I
+count it as knowing where knowledge should live, not as ML experience.
 
 ## Elsewhere
 
