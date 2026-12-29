@@ -1,87 +1,62 @@
-# Blaine Hiers
+# Hi, I'm Blaine
 
-**I build LLM systems that run in production, and the tooling that keeps them honest.**
+**I build AI tools people can use at work, plus the tests and access rules that keep them safe.**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
-![Node](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)
-![Entra](https://img.shields.io/badge/Entra_ID-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
+![Entra ID](https://img.shields.io/badge/Entra_ID-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
 
-I run AI engineering at a furniture retailer in Georgia. Over about six months I
-took it from nothing to systems people use every day, self-hosted on hardware we
-already owned, so it costs nothing per token or per seat.
+I'm the Manager of AI Engineering at a furniture retailer in Georgia. Before
+that, I spent about five years in IT support and administration. That's why I
+think about sign-in, support and what breaks as much as I think about the model.
 
+## Projects
 
-## How work actually moves
+| Project | What it does |
+|---|---|
+| [Gauntlet](https://github.com/blaine-hiers/Gauntlet) | Tests whether a `CLAUDE.md` file is actually helping, using fixed tasks, hard checks and a scored judge |
+| [Onramp](https://github.com/blaine-hiers/Onramp) | A starter for MCP servers with input checks, dry runs, an audit log and two-step confirmation for risky actions |
+| [Nightshift](https://github.com/blaine-hiers/Nightshift) | Turns a queue of GitHub issues into reviewed pull requests, with a person approving the plans and the merges |
+| [Headroom](https://github.com/blaine-hiers/Headroom) | Shows whether a local AI model fits your GPU, for how many users and how fast. [Try it live](https://blaine-hiers.github.io/Headroom/) |
 
-Tickets go in one end, reviewed pull requests come out the other. The two things
-that make it safe to leave running are the batched plan gate and a reviewer that
-has never seen the code before.
+## How I work
+
+I build with AI coding agents. I design the work, approve the plans and decide
+what ships.
 
 ```mermaid
 flowchart LR
-    A[Ticket queue] --> B[Triage<br/>type · repo · model tier]
-    B --> C{Plan gate<br/>whole batch at once}
-    C -->|not ready| H[Needs input]
-    C -->|approved| D[Fan out<br/>capped at 5]
-    D --> E[Fresh reviewer<br/>never the agent that wrote it]
-    E --> F[Pull request<br/>opened ready for review]
-    F --> G[Merged and verified]
+    A[Issue] --> B[Plan]
+    B --> C{I approve?}
+    C -->|not yet| B
+    C -->|yes| D[Agent builds]
+    D --> E[A different agent reviews]
+    E --> F[Pull request]
+    F --> G[I decide on the merge]
 ```
 
-A model that just talked itself into a fix is the worst possible reviewer of that
-fix. So the one who checks the work is never the one who did it.
+- **Test before trust.** If every model passes, the test is too easy.
+- **Limit access.** A tool should get only the permissions it needs.
+- **Keep a person in charge.** Risky steps need a human yes.
+- **Start small.** I use the cheapest model that can do the job and move up only
+  when the work needs it.
 
-## What I work on
+## What I work with
 
-**Agents that do real work.** An agent sitting on a live support queue, reading
-tickets and drafting replies a technician checks before they go out. I rebuilt
-the second version after reading through 2,812 real tickets instead of guessing
-at what actually comes in.
+- **AI:** Claude Code, OpenAI's coding tools, MCP, agent testing, local models
+- **Access and IT:** Entra ID, Microsoft 365, Active Directory, PowerShell
+- **Building and shipping:** GitHub, CI checks, Vercel, AWS
+- **Code:** Python, JavaScript and TypeScript, mostly written with AI agents and
+  reviewed by me
 
-**Proving things work.** Nothing ships here on a demo. A release has to clear a
-set of golden tasks first, scored on whether it got the right answer rather than
-whether it followed orders. The harness has proved me wrong twice, which is the
-whole reason to have one.
+My focus is applied AI: agents, internal tools, testing and rollout. I don't do
+machine learning research.
 
-**Retrieval built from parts.** BM25 over chunks that carry their own context,
-then a rerank against embeddings served locally. No framework, because I wanted
-to own how the ranking behaves rather than inherit someone else's.
+## Say hello
 
-**MCP servers.** Teams and Slack assistants backed by a shared knowledge base
-and a model running on our own hardware, so nothing leaves the network.
+[Connect with me on LinkedIn](https://www.linkedin.com/in/blaine-h-b3172221b)
 
-**Locking it down.** Single sign-on for our AI tools through Entra ID, mail
-access scoped at the Graph API layer instead of by asking the model nicely, and
-secrets moved out of .env files.
-
-## Cheapest model that can do the job
-
-Every ticket gets a tier at triage, and the rule is to default down, not up.
-Spend is a design decision, not something you find out about at the end of the
-month.
-
-| Tier | Gets |
-|---|---|
-| Small | Renames, doc drift, a missing guard, one-line fixes |
-| Mid | Ordinary bugs: reproduce, trace, patch, run the tests |
-| Large | Unclear root cause, security or concurrency reasoning, or after a cheaper tier visibly failed |
-
-## What I don't do
-
-I work on LLM systems, not machine learning. I'm not an ML engineer and I'm not a
-cloud architect. If a role needs Kubernetes and a production training pipeline,
-I'm the wrong person, and I'd rather say that up front than find out later.
-
-One caveat, so this reads straight: I have done a single fine-tune. A Nemotron
-Nano trained on 200 support tickets, to find out whether the domain knowledge
-could sit in the weights instead of in retrieval. At that scope it could, and it
-dropped the need for a RAG reference entirely, because the answers were already
-in the training set. That was an experiment and never went to production. I
-count it as knowing where knowledge should live, not as ML experience.
-
-## Elsewhere
-
-[LinkedIn](https://www.linkedin.com/in/blaine-h-b3172221b)
+*Views and projects here are my own and don't represent my employer.*
