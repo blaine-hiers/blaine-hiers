@@ -18,9 +18,8 @@ think about sign-in, support and what breaks as much as I think about the model.
 | Project | What it does |
 |---|---|
 | [Gauntlet](https://github.com/blaine-hiers/Gauntlet) | Tests whether a `CLAUDE.md` file is actually helping, using fixed tasks, hard checks and a scored judge |
-| [Onramp](https://github.com/blaine-hiers/Onramp) | A starter for MCP servers with input checks, dry runs, an audit log and two-step confirmation for risky actions |
 | [Nightshift](https://github.com/blaine-hiers/Nightshift) | Turns a queue of GitHub issues into reviewed pull requests, with a person approving the plans and the merges |
-| [Headroom](https://github.com/blaine-hiers/Headroom) | Shows whether a local AI model fits your GPU, for how many users and how fast. [Try it live](https://blaine-hiers.github.io/Headroom/) |
+| [Headroom](https://github.com/blaine-hiers/headroom-llm-gpu-calculator) | Shows whether a local AI model fits your GPU, for how many users and how fast. [Try it live](https://blaine-hiers.github.io/headroom-llm-gpu-calculator/) |
 
 ## How I work
 
